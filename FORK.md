@@ -3,7 +3,7 @@
 `device-identity` is the long-lived integration branch for upstream
 `majd/ipatool` plus the per-account device identity override. It started from
 `v2.8.1` (`3e84853e2e5d60540a5022b64895d496910144eb`) and now includes upstream
-`main` through `b352566155a667d8aaeabaa7ecec4966080f92ab`. The fork's `main` and
+`main` through `3b02b4c55576562f2a55284cda9db9a4411d3067`. The fork's `main` and
 `master` track upstream `main` without fork-specific changes. Production pins a
 tested commit from `device-identity`; a moving branch is not a deployment pin.
 
@@ -65,3 +65,16 @@ CLI tests pass, update its repository/commit/version pins, build locally and
 verify an actual IPA download with the existing account identity/session.
 Retain the previous image and account/cache state for rollback. Local ops
 documentation must record the upstream merge, exact fork commit and acceptance.
+
+## December 11, 2026 upstream synchronization
+
+Merged upstream main through `3b02b4c55576562f2a55284cda9db9a4411d3067`,
+including purchase storefront recovery, updated App Store terms confirmation,
+and storefront resolution from scoped Apple bags. The maintained device MAC
+override and its precedence/validation tests remain unchanged. The upstream
+release base is still v2.8.1 and the builder remains Go 1.26.5.
+
+The merged source passed generation, formatting, uncached Go tests (including
+the live SAP signer integration), and compilation in the Linux Go 1.26.5
+builder. This source synchronization does not deploy the consuming service
+or establish a new production IPA acquisition.
