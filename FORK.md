@@ -3,7 +3,7 @@
 `device-identity` is the long-lived integration branch for upstream
 `majd/ipatool` plus the per-account device identity override. It started from
 `v2.8.1` (`3e84853e2e5d60540a5022b64895d496910144eb`) and now includes upstream
-`main` through `3b02b4c55576562f2a55284cda9db9a4411d3067`. The fork's `main` and
+`v2.8.2` through `7631460acbec5f9c45cb36cde95f35e060ea7f91`. The fork's `main` and
 `master` track upstream `main` without fork-specific changes. Production pins a
 tested commit from `device-identity`; a moving branch is not a deployment pin.
 
@@ -23,7 +23,7 @@ Build and verify with Go 1.26.5:
 ```sh
 go generate ./...
 go test ./...
-go build -ldflags='-X github.com/majd/ipatool/v2/cmd.version=2.8.1-device-identity' -o ipatool .
+go build -ldflags='-X github.com/majd/ipatool/v2/cmd.version=2.8.2-device-identity' -o ipatool .
 ```
 
 Production builds append the fork commit's short hash to the version. Tests for
@@ -78,3 +78,13 @@ The merged source passed generation, formatting, uncached Go tests (including
 the live SAP signer integration), and compilation in the Linux Go 1.26.5
 builder. This source synchronization does not deploy the consuming service
 or establish a new production IPA acquisition.
+
+## December 21, 2026 v2.8.2 synchronization
+
+Merged upstream release `v2.8.2` at
+`7631460acbec5f9c45cb36cde95f35e060ea7f91` into the existing branch history.
+The optional device MAC override and its CLI/environment precedence tests
+remain unchanged. Generation, formatting, the complete uncached Go suite
+(including the live SAP signer integration), and compilation passed with
+Go 1.26.5 on Linux. Deployment and real IPA acceptance are recorded separately
+by the consuming scraper project.
