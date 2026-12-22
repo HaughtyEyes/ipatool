@@ -3,7 +3,7 @@
 `device-identity` is the long-lived integration branch for upstream
 `majd/ipatool` plus the per-account device identity override. It started from
 `v2.8.1` (`3e84853e2e5d60540a5022b64895d496910144eb`) and now includes upstream
-`v2.8.2` through `7631460acbec5f9c45cb36cde95f35e060ea7f91`. The fork's `main` and
+`v2.8.3` through `6a06ec4f3238f63b127b6bea27fc1af35348582e`. The fork's `main` and
 `master` track upstream `main` without fork-specific changes. Production pins a
 tested commit from `device-identity`; a moving branch is not a deployment pin.
 
@@ -23,7 +23,7 @@ Build and verify with Go 1.26.5:
 ```sh
 go generate ./...
 go test ./...
-go build -ldflags='-X github.com/majd/ipatool/v2/cmd.version=2.8.2-device-identity' -o ipatool .
+go build -ldflags='-X github.com/majd/ipatool/v2/cmd.version=2.8.3-device-identity' -o ipatool .
 ```
 
 Production builds append the fork commit's short hash to the version. Tests for
@@ -88,3 +88,19 @@ remain unchanged. Generation, formatting, the complete uncached Go suite
 (including the live SAP signer integration), and compilation passed with
 Go 1.26.5 on Linux. Deployment and real IPA acceptance are recorded separately
 by the consuming scraper project.
+
+## December 22, 2026 v2.8.3 synchronization
+
+Merged upstream release `v2.8.3` at
+`6a06ec4f3238f63b127b6bea27fc1af35348582e` into the existing branch history.
+The release embeds the pinned Apple Root CA for authentication provisioning
+on systems missing that certificate, preserving TLS certificate verification
+and existing custom trust roots. The optional device MAC override and its
+CLI/environment precedence tests remain unchanged. Production consumers must
+pin the tested merge commit and preserve account identities, saved sessions
+and shared framework caches.
+
+Generation, formatting of the changed and identity override files, the complete
+uncached Go suite (including the live SAP integration), and compilation passed
+with Go 1.26.5 on Linux. Deployment and actual IPA acceptance are recorded
+separately by the consuming scraper project.
